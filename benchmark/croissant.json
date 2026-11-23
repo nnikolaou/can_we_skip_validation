@@ -1,0 +1,34 @@
+{
+  "@context": {"@language": "en", "@vocab": "https://schema.org/", "cr": "http://mlcommons.org/croissant/",
+               "sc": "https://schema.org/", "dct": "http://purl.org/dc/terms/", "conformsTo": "dct:conformsTo",
+               "recordSet": "cr:recordSet", "field": "cr:field", "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+               "source": "cr:source", "extract": "cr:extract", "column": "cr:column", "fileObject": "cr:fileObject",
+               "contentUrl": "sc:contentUrl", "encodingFormat": "sc:encodingFormat"},
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "GenMeasures-Bench",
+  "description": "Per-model records (configuration, test errors, training-data-only generalization measures, resampling estimates and compute costs) for evaluating generalization measures as substitutes for validation in model selection across classical, ensemble and neural model families.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://doi.org/ZENODO_DATA_DOI",
+  "version": "1.0.0",
+  "distribution": [
+    {"@type": "cr:FileObject", "@id": "main", "name": "genmeasures_bench.csv.gz", "contentUrl": "genmeasures_bench.csv.gz", "encodingFormat": "application/gzip"},
+    {"@type": "cr:FileObject", "@id": "regression", "name": "genmeasures_bench_regression.csv.gz", "contentUrl": "genmeasures_bench_regression.csv.gz", "encodingFormat": "application/gzip"},
+    {"@type": "cr:FileObject", "@id": "fidelity", "name": "genmeasures_bench_fidelity.csv.gz", "contentUrl": "genmeasures_bench_fidelity.csv.gz", "encodingFormat": "application/gzip"},
+    {"@type": "cr:FileObject", "@id": "zoo", "name": "genmeasures_bench_zoo.csv.gz", "contentUrl": "genmeasures_bench_zoo.csv.gz", "encodingFormat": "application/gzip"}
+  ],
+  "recordSet": [
+    {"@type": "cr:RecordSet", "@id": "models", "name": "models", "description": "One row per trained classifier.",
+     "field": [
+       {"@type": "cr:Field", "@id": "models/collection", "name": "collection", "dataType": "sc:Text", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "collection"}}},
+       {"@type": "cr:Field", "@id": "models/dataset", "name": "dataset", "dataType": "sc:Text", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "dataset"}}},
+       {"@type": "cr:Field", "@id": "models/family", "name": "family", "dataType": "sc:Text", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "family"}}},
+       {"@type": "cr:Field", "@id": "models/config_id", "name": "config_id", "dataType": "sc:Integer", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "config_id"}}},
+       {"@type": "cr:Field", "@id": "models/seed", "name": "seed", "dataType": "sc:Integer", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "seed"}}},
+       {"@type": "cr:Field", "@id": "models/config", "name": "config", "dataType": "sc:Text", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "config"}}},
+       {"@type": "cr:Field", "@id": "models/test_err", "name": "test_err", "description": "Test misclassification rate.", "dataType": "sc:Float", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "test_err"}}},
+       {"@type": "cr:Field", "@id": "models/train_err", "name": "train_err", "dataType": "sc:Float", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "train_err"}}},
+       {"@type": "cr:Field", "@id": "models/cv_err", "name": "cv_err", "description": "5-fold (3-fold for networks) cross-validation error on the training data.", "dataType": "sc:Float", "source": {"fileObject": {"@id": "main"}, "extract": {"column": "cv_err"}}}
+     ]}
+  ]
+}

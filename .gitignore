@@ -1,0 +1,15 @@
+# Full per-model results and analysis outputs are distributed on Zenodo (see fetch_benchmark.sh)
+results*/
+analysis/*
+!analysis/prereg/
+analysis_5seed/
+sandbox/
+data/
+*.pt
+__pycache__/
+*.pyc
+# generated figures and LaTeX table fragments
+paper/figures/
+paper/tables/
+mlj/
+*.log

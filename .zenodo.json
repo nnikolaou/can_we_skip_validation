@@ -1,0 +1,10 @@
+{
+  "title": "Code for: Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection",
+  "upload_type": "software",
+  "description": "Code, analysis scripts and benchmark tables for the article \"Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection\" (N. Nikolaou). Over 100 statistical and deep-learning generalization measures across nine classification and seven regression families, 89 datasets and over 102,000 trained models, scored by the model each selects and by its compute cost against cross-validation, cheap resampling and multi-fidelity search. The full per-model results are in the companion dataset GenMeasures-Bench.",
+  "creators": [{"name": "Nikolaou, Nikolaos", "affiliation": "University College London"}],
+  "license": "MIT",
+  "keywords": ["generalization measures", "model selection", "cross-validation", "information criteria", "flatness", "meta-learning", "benchmark"],
+  "related_identifiers": [{"identifier": "ZENODO_DATA_DOI", "relation": "isSupplementedBy", "scheme": "doi", "resource_type": "dataset"}],
+  "version": "1.0.0"
+}
