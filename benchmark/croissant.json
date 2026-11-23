@@ -9,7 +9,7 @@
   "name": "GenMeasures-Bench",
   "description": "Per-model records (configuration, test errors, training-data-only generalization measures, resampling estimates and compute costs) for evaluating generalization measures as substitutes for validation in model selection across classical, ensemble and neural model families.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "url": "https://doi.org/ZENODO_DATA_DOI",
+  "url": "https://doi.org/10.5281/zenodo.24476828",
   "version": "1.0.0",
   "distribution": [
     {"@type": "cr:FileObject", "@id": "main", "name": "genmeasures_bench.csv.gz", "contentUrl": "genmeasures_bench.csv.gz", "encodingFormat": "application/gzip"},

@@ -47,6 +47,6 @@ Scoring a new measure: `python benchmark/score.py --scores my_scores.csv` (colum
 lower = better). Not suitable for claims about large-scale deep networks (CPU-scale models only).
 
 ## Distribution and maintenance
-Released under CC BY 4.0 (data; https://creativecommons.org/licenses/by/4.0/) on Zenodo, https://doi.org/ZENODO_DATA_DOI, together with the code
-(MIT licence; https://github.com/nnikolaou/can_we_skip_validation, https://doi.org/ZENODO_CODE_DOI). Versioned with the article; corrections and new leaderboard
+Released under CC BY 4.0 (data; https://creativecommons.org/licenses/by/4.0/) on Zenodo, https://doi.org/10.5281/zenodo.24476828, together with the code
+(MIT licence; https://github.com/nnikolaou/can_we_skip_validation, https://doi.org/10.5281/zenodo.24477177). Versioned with the article; corrections and new leaderboard
 entries via the repository issue tracker and pull requests.

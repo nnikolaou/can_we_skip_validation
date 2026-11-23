@@ -10,11 +10,11 @@ The repository contains the code, the frozen external-test artefacts (`analysis/
 and the benchmark tables (`benchmark/*.csv.gz`), which are enough to score a new measure:
 `python benchmark/score.py --scores my_scores.csv`.
 The full per-model results, all analysis outputs and the per-seed scheme runs (about 0.5 GB) are archived on Zenodo as
-GenMeasures-Bench (https://doi.org/ZENODO_DATA_DOI). Run `./fetch_benchmark.sh` to download them into the repository
+GenMeasures-Bench (https://doi.org/10.5281/zenodo.24476828). Run `./fetch_benchmark.sh` to download them into the repository
 root; every table and figure of the paper can then be regenerated. Raw datasets are fetched by `fetch_data.sh`.
 
 ## Licence and citation
-Code: MIT (`LICENSE`). Data (GenMeasures-Bench): CC BY 4.0. Archived code: https://doi.org/ZENODO_CODE_DOI.
+Code: MIT (`LICENSE`). Data (GenMeasures-Bench): CC BY 4.0. Archived code: https://doi.org/10.5281/zenodo.24477177.
 Please cite the article (see `CITATION.cff`).
 
 ## Release 1.0.0 (MLJ submission): every measure in every comparison

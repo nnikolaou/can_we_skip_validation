@@ -4,7 +4,7 @@ title: "Code for: Can we skip validation? A cross-family, cost-aware study of ge
 version: 1.0.0
 date-released: 2026-11-23
 license: MIT
-doi: ZENODO_CODE_DOI
+doi: 10.5281/zenodo.24477177
 repository-code: "https://github.com/nnikolaou/can_we_skip_validation"
 authors:
   - family-names: Nikolaou
@@ -14,7 +14,7 @@ keywords: [generalization measures, model selection, cross-validation, informati
 references:
   - type: dataset
     title: "GenMeasures-Bench: per-model records for evaluating generalization measures in model selection"
-    doi: ZENODO_DATA_DOI
+    doi: 10.5281/zenodo.24476828
     authors:
       - family-names: Nikolaou
         given-names: Nikolaos

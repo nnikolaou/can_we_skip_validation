@@ -5,6 +5,6 @@
   "creators": [{"name": "Nikolaou, Nikolaos", "affiliation": "University College London"}],
   "license": "MIT",
   "keywords": ["generalization measures", "model selection", "cross-validation", "information criteria", "flatness", "meta-learning", "benchmark"],
-  "related_identifiers": [{"identifier": "ZENODO_DATA_DOI", "relation": "isSupplementedBy", "scheme": "doi", "resource_type": "dataset"}],
+  "related_identifiers": [{"identifier": "10.5281/zenodo.24476828", "relation": "isSupplementedBy", "scheme": "doi", "resource_type": "dataset"}],
   "version": "1.0.0"
 }
