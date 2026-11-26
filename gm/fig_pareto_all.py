@@ -15,20 +15,23 @@ LAB = dict(mf.LAB)
 LAB.update({"mix_err": "mixup error", "cons_task": "consensus criterion", "recon_auc": "reconstruction size",
             "flipchg_auc": "change set (flips)", "waic": "WAIC", "fcmi": "f-CMI", "mem_mean": "memorisation",
             "proto_frac": "prototype fraction", "v2": "expressed info. $V_2$", "aug_flip": "augm. flip rate",
-            "fcmi_bound_err": "train. err.+f-CMI bound", "fcmi_heldout_err": "f-CMI by-product", "boot632p": ".632+ bootstrap"})
+            "fcmi_bound_err": "train. err.+f-CMI bound", "fcmi_heldout_err": "f-CMI by-product", "boot632p": ".632+ bootstrap",
+            "boot_loo_err": "LOO bootstrap", "cv2_v16": "2-fold (half-samples)", "preq_err": "prequential",
+            "lc_extrap": "learning curve", "cv_sub30": "CV on 30%"})
 RES = {"cv_err", "cv2", "holdout20", "holdout10", "cv_sub30", "preq_err", "lc_extrap", "oob_err", "loo_err", "gcv",
-       "boot632p", "fcmi_heldout_err"}
-HA = {"preq_err": "center"}
-LEAD = {"preq_err", "fcmi_heldout_err", "boot632p", "train_err", "flip_rate_s01"}
+       "boot632p", "fcmi_heldout_err", "boot632", "boot_loo_err", "sub_out_err", "cv2_v16", "psis_loo"}
+DUP = {"pacbayes_flat", "pacbayes_mag_flat"}   # same values as their log versions
+HA = {"holdout20": "right", "holdout10": "right"}
+LEAD = {"cv2_v16", "preq_err", "lc_extrap", "fcmi_heldout_err", "boot632p", "train_err", "flip_rate_s01", "v2", "self_influence", "cv_err"}
 SPECIFIC = {"oob_err", "loo_err", "neg_logml", "sv_frac", "gcv"}
-OFF = {"oob_err": (5, -3), "loo_err": (-30, 6), "cv_err": (5, -9), "cv2": (-42, 2), "preq_err": (-10, 19),
-       "holdout20": (-58, -9), "holdout10": (-58, -12), "lc_extrap": (5, -8), "cv_sub30": (5, -6), "neg_logml": (6, -6),
-       "sv_frac": (-50, 0), "train_nll": (-50, -2), "train_err": (-30, 16), "neg_margin_mean": (5, -8),
-       "aic": (4, -3), "tic": (-22, 6), "neg_laplace_logml": (-5, -10), "aic_gdf": (6, 3),
+OFF = {"boot_loo_err": (6, 8), "cv2_v16": (-78, 10), "log_pacbayes_mag_flat": (10, 8), "proto_frac": (5, -7), "v2": (-62, 5), "oob_err": (5, -3), "loo_err": (-6, 12), "cv_err": (-50, 10), "cv2": (-40, -3), "preq_err": (30, -14),
+       "holdout20": (-6, -8), "holdout10": (-6, -13), "lc_extrap": (10, -26), "cv_sub30": (5, -6), "neg_logml": (6, -6),
+       "sv_frac": (-50, -1), "train_nll": (-50, -2), "train_err": (-62, 8), "neg_margin_mean": (5, -8),
+       "aic": (4, -3), "tic": (-22, 6), "neg_laplace_logml": (-64, -10), "aic_gdf": (6, -10),
        "log_spec_complexity_over_margin": (5, -2), "preq_codelen": (4, -2), "hess_trace": (5, -2),
-       "log_sharpness": (5, -2), "flip_rate_s01": (-14, 13), "llc": (5, -2), "input_sens": (-42, -2),
-       "self_influence": (5, 3), "rand_label_fit": (5, -7), "fcmi_heldout_err": (12, 12), "boot632p": (14, -12),
-       "mix_err": (4, -8), "cons_task": (-25, 6), "fcmi_bound_err": (-30, 6), "waic": (5, -2), "flipchg_auc": (3, 5),
+       "log_sharpness": (7, 3), "flip_rate_s01": (-34, 9), "llc": (7, -6), "input_sens": (-42, -2),
+       "self_influence": (-26, -20), "rand_label_fit": (5, -7), "fcmi_heldout_err": (12, -8), "boot632p": (16, -26),
+       "mix_err": (4, -8), "cons_task": (6, 5), "fcmi_bound_err": (5, 4), "waic": (5, -2), "flipchg_auc": (3, 5),
        "aug_flip": (-56, -9)}
 
 
@@ -63,11 +66,9 @@ def report_overlaps(fig, ax, TX, PT, sx, sy):
 def main():
     c = pd.read_csv(f"{R}/analysis_5seed/allm/cost_all.csv")
     p = c.groupby("measure").agg(rel_cost=("rel_cost", "median"), rho=("mean_rho", "mean"), nf=("family", "size")).reset_index()
-    p = p[(p.nf >= 2) | p.measure.isin(["oob_err", "neg_logml", "sv_frac", "log_spec_complexity_over_margin",
-                                          "log_sharpness", "llc", "neg_laplace_logml", "tic"])]
-    p = p[p.measure.isin(LAB)].copy()
+    p = p[~p.measure.isin(DUP)].copy()          # every measure with a recorded cost
     p["rel_cost"] = p.rel_cost.clip(lower=1e-3)
-    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    fig, ax = plt.subplots(figsize=(6.4, 3.65))
     # frontier over general measures (>= 5 families)
     q = p[(p.nf >= 5) & ~p.measure.isin(SPECIFIC)].sort_values(["rel_cost", "rho"], ascending=[True, False])
     best, fx, fy = -9, [], []
@@ -79,21 +80,25 @@ def main():
             label="Pareto frontier (measures defined for $\\geq$5 families)")
     TX, PT = [], []
     for _, r in p.iterrows():
-        isr, sp = r.measure in RES, r.measure in SPECIFIC
+        isr, sp = r.measure in RES, (r.measure in SPECIFIC) or r.nf <= 2
         col = mf.BLUE if isr else mf.MUTED
         if sp:
-            ax.scatter(r.rel_cost, r.rho, s=26, facecolor="white", edgecolor=col if isr else mf.INK2, lw=1.1, zorder=3)
+            ax.scatter(r.rel_cost, r.rho, s=22 if r.measure in LAB else 12, facecolor="white", edgecolor=col if isr else mf.INK2, lw=0.9 if r.measure in LAB else 0.6, zorder=3 if r.measure in LAB else 2, alpha=1 if r.measure in LAB else 0.6)
         else:
-            ax.scatter(r.rel_cost, r.rho, s=30 if isr else 18, color=col, edgecolor="white", lw=0.5, zorder=3)
+            ax.scatter(r.rel_cost, r.rho, s=(30 if isr else 18) if r.measure in LAB else 11, color=col, edgecolor="white", lw=0.5, zorder=3 if r.measure in LAB else 2, alpha=1 if r.measure in LAB else 0.6)
+        if r.measure not in LAB:
+            continue
         TX.append(ax.annotate(LAB[r.measure], (r.rel_cost, r.rho), xytext=OFF.get(r.measure, (4, -2)), textcoords="offset points", ha=HA.get(r.measure, "left"),
-                    fontsize=6, color=mf.INK if isr else mf.INK2,
+                    fontsize=6, color=mf.INK if isr else mf.INK2, zorder=5,
+                    bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.8),
                     arrowprops=dict(arrowstyle="-", color=mf.INK2, lw=0.4, shrinkA=0.5, shrinkB=2.5) if r.measure in LEAD else None)); PT.append((r.measure, r.rel_cost, r.rho))
-    ax.scatter([], [], s=26, facecolor="white", edgecolor=mf.INK2, lw=1.1, label="family-specific (1--2 families)")
-    ax.set_xscale("log"); ax.set_xlim(right=xmax); ax.axhline(0, color=mf.MUTED, lw=0.6)
+    ax.scatter([], [], s=22, facecolor="white", edgecolor=mf.INK2, lw=0.9, label="defined for 1--2 families")
+    ax.scatter([], [], s=11, color=mf.MUTED, label="further measures (unlabelled; values in Supp.)")
+    ax.set_xscale("log"); ax.set_xlim(right=xmax); ax.set_ylim(-0.82, 1.0); ax.axhline(0, color=mf.MUTED, lw=0.6)
     ax.set_xlabel("Compute cost relative to 5-fold CV (median over models, log scale)")
     ax.set_ylabel(r"Mean Spearman $\rho$ with test error")
     ax.grid(color=mf.GRID, lw=0.5)
-    ax.legend(frameon=False, fontsize=6.5, loc="lower left", bbox_to_anchor=(0.01, 0.02))
+    ax.legend(frameon=True, framealpha=0.9, edgecolor="none", fontsize=6.2, loc="lower right")
     fig.tight_layout()
     report_overlaps(fig, ax, TX, PT, fx + [xmax], fy + [fy[-1]])
     fig.savefig(f"{R}/paper/figures/fig_pareto.pdf"); plt.close(fig)
