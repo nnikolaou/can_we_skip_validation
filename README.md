@@ -1,9 +1,13 @@
 # Code pack: "Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection"
 
-Code, per-model results, analyses and the released benchmark for the Machine Learning submission
+Code, per-model results, analyses and the released benchmark for the paper
 by N. Nikolaou: over 100 statistical and deep-learning generalization measures across nine classification and seven
 regression families, 89 datasets and over 102,000 trained models (five training seeds), scored by the model each
 selects and by its compute cost, against cross-validation, cheap resampling and multi-fidelity search.
+
+## Supplementary Material
+The Supplementary Material of the paper (further results and proofs) is
+[`supplementary_material.pdf`](supplementary_material.pdf), licensed under CC BY 4.0.
 
 ## Getting the data
 The repository contains the code, the frozen external-test artefacts (`analysis/prereg/`)
@@ -17,9 +21,9 @@ root; every table and figure of the paper can then be regenerated. Raw datasets 
 Code: MIT (`LICENSE`). Data (GenMeasures-Bench): CC BY 4.0. Archived code: https://doi.org/10.5281/zenodo.24477177.
 Please cite the article (see `CITATION.cff`).
 
-## Release 1.0.0 (MLJ submission): every measure in every comparison
+## Release 1.0.0: every measure in every comparison
 
-This pack accompanies the Machine Learning submission "Can we skip validation? A cross-family, cost-aware study of
+This pack accompanies the paper "Can we skip validation? A cross-family, cost-aware study of
 generalization measures for model selection" (sole author: N. Nikolaou).
 
 Every analysis uses every measure defined in its setting (five training seeds; stochastic families per seed,
@@ -130,7 +134,5 @@ The LaTeX sources of the paper are not part of this repository.
 - v9 (`runv9.sh` -> `results_v9/`: every candidate trained once on the 80% hold-out split, with generic measures and hold-out error; `gm.v9_analysis`): learning-to-rank meta-models, regime-gated experts and measure-guided hold-out (empirical-Bayes shrinkage, rank blends), in refit and no-refit regimes; outputs `analysis/v9_*.csv`, Appendix "Gated, ranking and measure-guided combinations".
 - v8 (`runv8.sh`, `gm/v8_measures.py`, `gm.v8_analysis`, `gm.v8_tuning_compare`): test error of what CV / hold-out deploy without a refit (80% hold-out model, single fold model, fold ensemble) and hyperparameter grids for measures (IC penalty, margin percentile, flip-rate noise, input-sensitivity step, GDF / random-label fractions, G-LMC ridge); results in `results_v8/`, summaries in `analysis/v8_*.csv`, Section "Refit or not, and tuned measures" of the paper.
 - `gm.run --replay results` re-trains the exact configurations of the shipped run (verified to reproduce test and CV errors); without it, configurations are sampled with a deterministic seed.
-- Five training seeds for every experiment. Stochastic families (rf, gbm, mlp, cnn and their fixed-loss variants; rf/gbm/mlp regressors; the model zoo; the double-descent sweep) were retrained with seeds 1-4 (`runseeds.sh` -> `results_seeds/`; `runseeds2.sh`, `runseeds3.sh` -> `results_seeds2/<experiment>_s<seed>/`, `results_zoo/zoo_s<seed>.csv`, `results_dd/`); deterministic families are reused. `python -m gm.seed_sandbox build S` assembles the seed-S results into `sandbox/sS/` and `python -m gm.seed_sandbox run S` repeats the whole analysis pipeline there; `python -m gm.seed_average` averages every analysis CSV over the five seeds (p-values: median) into `analysis_5seed/` (between-seed SDs in `analysis_5seed/_sd/`); `bash gm/seed_avg_paper.sh` regenerates all paper tables and figures from it, and `python -m gm.mlj_tx` the two compact tables of the MLJ manuscript. `analysis/` holds the seed-0 analysis. CPU-scale networks only. See the limitations in the paper.
-- Bibliography entries were compiled without online access and must be verified before submission.
-- Add a licence of your choice before making the repository public.
+- Five training seeds for every experiment. Stochastic families (rf, gbm, mlp, cnn and their fixed-loss variants; rf/gbm/mlp regressors; the model zoo; the double-descent sweep) were retrained with seeds 1-4 (`runseeds.sh` -> `results_seeds/`; `runseeds2.sh`, `runseeds3.sh` -> `results_seeds2/<experiment>_s<seed>/`, `results_zoo/zoo_s<seed>.csv`, `results_dd/`); deterministic families are reused. `python -m gm.seed_sandbox build S` assembles the seed-S results into `sandbox/sS/` and `python -m gm.seed_sandbox run S` repeats the whole analysis pipeline there; `python -m gm.seed_average` averages every analysis CSV over the five seeds (p-values: median) into `analysis_5seed/` (between-seed SDs in `analysis_5seed/_sd/`); `bash gm/seed_avg_paper.sh` regenerates all paper tables and figures from it, and `python -m gm.mlj_tx` the two compact tables of the manuscript. `analysis/` holds the seed-0 analysis. CPU-scale networks only. See the limitations in the paper.
 - v15 (measures from the earlier comprehensive studies): gm/v15_measures.py (.632/.632+ bootstrap, f-CMI with training-set supersample, WAIC/PSIS-LOO, mixup/augmentation, hidden-layer margins, latent-graph label variation, Gi/Pal, SNIP/GraSP/SynFlow/NASWOT/gradient norm, NTK condition number), runv15.sh -> results_v15/, results_v15_cnn/, results_seeds2/v15*_s<seed>/; gm/v15_analysis.py; paper/make_tables_v15.py.
